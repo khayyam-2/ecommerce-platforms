@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Activation</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+      }
+      .email-container {
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .email-header {
+        background-color: #007bff;
+        color: #ffffff;
+        text-align: center;
+        padding: 20px 0;
+      }
+      .email-header h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .email-body {
+        padding: 20px;
+        color: #333333;
+        line-height: 1.6;
+      }
+      .email-body p {
+        margin: 15px 0;
+      }
+      .cta-button {
+        display: block;
+        width: 200px;
+        margin: 20px auto;
+        padding: 10px 15px;
+        background-color: #007bff;
+        color: #ffffff;
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        border-radius: 5px;
+      }
+      .cta-button:hover {
+        background-color: #0056b3;
+      }
+      .email-footer {
+        text-align: center;
+        padding: 15px;
+        background-color: #f4f4f4;
+        font-size: 14px;
+        color: #666666;
+      }
+      .email-footer a {
+        color: #007bff;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <div class="email-header">
+        <h1>Welcome to Django eCommerce Platform!</h1>
+      </div>
+      <div class="email-body">
+        <p>Hello,</p>
+        <p>
+          Thank you for signing up with us! To activate your account, please
+          click the button below:
+        </p>
+       <!-- Change activation link to use HTTPS -->
+{% autoescape off %}
+<a href="https://{{ domain }}{% url 'activate_email' uidb64=uid token=token %}" class="cta-button">
+  Activate Account
+</a>
+{% endautoescape %}
+        <p>
+          If the button above doesn’t work, you can copy and paste the following
+          link into your browser:
+        </p>
+        <p><a href="{{ activation_link }}">{{ activation_link }}</a></p>
+        <p>
+          We’re excited to have you on board and can’t wait for you to get
+          started.
+        </p>
+      </div>
+      <div class="email-footer">
+        <p>
+          Need help? <a href="mailto:atulguptag111@gmail.com">Contact Me</a>
+        </p>
+        <p>&copy; 2024 Django eCommerce Platform. All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Your Account | E-Commerce Store</title>
+    <style>
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* Main container */
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f7fafc;
+        }
+
+        /* Header section */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #ffffff;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .logo {
+            max-width: 180px;
+            height: auto;
+        }
+
+        /* Content section */
+        .content {
+            padding: 40px 30px;
+            background-color: #ffffff;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Activation button */
+        .activation-button {
+            display: inline-block;
+            background-color: #4299e1;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 25px 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .activation-button:hover {
+            background-color: #3182ce;
+        }
+
+        /* Footer section */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 0 0 10px 10px;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        .small-text {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 20px;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 600px) {
+            .email-wrapper {
+                padding: 10px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+            
+            .logo {
+                max-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="header">
+            <img src="https://your-ecom-store.com/static/images/logo.png" alt="Store Logo" class="logo">
+        </div>
+
+        <div class="content">
+            <h1>Welcome to Our E-Commerce Store!</h1>
+            <p>Hi {{ user.first_name }},</p>
+            <p>Thank you for creating an account with us. To start shopping, please verify your email address by clicking the button below:</p>
+
+            <center>
+                <a href="{{ activation_link }}" class="activation-button">
+                    Activate Your Account
+                </a>
+            </center>
+
+            <p>If you didn't create an account, you can safely ignore this email.</p>
+            <p>Need help? Contact our support team at <a href="mailto:support@ecomstore.com">support@ecomstore.com</a></p>
+        </div>
+
+        <div class="footer">
+            <div class="social-links">
+                <a href="https://facebook.com/ecomstore">Facebook</a>
+                <a href="https://twitter.com/ecomstore">Twitter</a>
+                <a href="https://instagram.com/ecomstore">Instagram</a>
+            </div>
+
+            <p class="small-text">
+                This email was sent to {{ user.email }}<br>
+                © 2024 E-Commerce Store. All rights reserved.<br>
+                123 Shopping Street, Commerce City, CA 98765
+            </p>
+
+            <p class="small-text">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Unsubscribe</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
